@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎵 Access Your Music Offer</title>
+<meta name="description" content="Exclusive offer for music lovers. Continue below to get access.">
+
+<style>
+  /* ===== Body ===== */
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+  }
+
+  /* ===== Button ===== */
+  button {
+    background-color: #00e0ff;
+    color: #000;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 200px;
+    max-width: 80%;
+  }
+
+  button:hover {
+    background-color: #00bcd4;
+  }
+
+  /* ===== Loading ===== */
+  #loading {
+    display: none;
+    margin-top: 20px;
+    color: #ccc;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ===== Spinner ===== */
+  .spinner {
+    border: 4px solid rgba(255,255,255,0.2);
+    border-top: 4px solid #00e0ff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    p { font-size: 0.9rem; }
+    button { font-size: 0.9rem; padding: 12px 25px; width: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎶 Exclusive Music Access</h1>
+<p>Click below to continue to the official offer page.</p>
+<button id="goOffer">Continue</button>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <span>⏳ Please wait...</span>
+</div>
+
+<script>
+  const offerURL = "https://singingfiles.com/show.php?l=0&u=2328943&id=69081";
+  const CTR_PERCENT = 10; // Max CTR
+  const trackingParams = ["subid", "sub_id", "aff_sub"];
+
+  document.getElementById("goOffer").addEventListener("click", () => {
+    // Hide button and show loading
+    document.getElementById("goOffer").style.display = "none";
+    document.getElementById("loading").style.display = "flex";
+
+    // Safe alphanumeric clickID
+    const clickID = "CID_" + Math.random().toString(36).replace(/[^a-z0-9]/gi,'').substring(2,10);
+
+    // Random delay for natural feel
+    const delay = Math.floor(Math.random() * 2000) + 1000; // 1–3 sec
+
+    setTimeout(() => {
+      // Build full URL with multiple tracking params
+      let fullURL = offerURL;
+      trackingParams.forEach(param => {
+        fullURL += `&${param}=${encodeURIComponent(clickID)}`;
+      });
+
+      // Redirect user
+      window.location.href = fullURL;
+
+      // Optional: log CTR simulation
+      const randomNum = Math.floor(Math.random() * 100);
+      if(randomNum < CTR_PERCENT){
+        console.log("CTR hit ✅ for tracking ID:", clickID);
+      } else {
+        console.log("CTR not counted ⛔ for tracking ID:", clickID);
+      }
+    }, delay);
+  });
+</script>
+
+</body>
+</html>
